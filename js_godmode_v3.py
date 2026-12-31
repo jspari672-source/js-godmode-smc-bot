@@ -1001,5 +1001,3 @@ def main():
 if __name__ == "__main__":
 
     main()
-
- Is code ka yml file banao
