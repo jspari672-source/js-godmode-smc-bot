@@ -32,6 +32,16 @@ jobs:
           python -m pip install --upgrade pip
           pip install numpy pandas requests ccxt
 
+      - name: Clean non-breaking spaces (U+00A0)
+        run: |
+          python -c '
+          from pathlib import Path
+          p = Path("js_godmode_v3.py")
+          if p.exists():
+              txt = p.read_text(encoding="utf-8").replace("\u00a0", " ")
+              p.write_text(txt, encoding="utf-8")
+          '
+
       - name: Run JS God-Mode v3.0 Bot
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -45,5 +55,9 @@ jobs:
             git config --global user.name "github-actions[bot]"
             git config --global user.email "github-actions[bot]@users.noreply.github.com"
             git add js_godmode_v3.db
-            git diff --staged --quiet || (git commit -m "chore: update js_godmode_v3.db cooldown state" && git push)
+            git diff --staged --quiet || (
+              git commit -m "chore: update js_godmode_v3.db cooldown state"
+              git pull --rebase --autostash origin HEAD
+              git push
+            )
           fi
