@@ -24,7 +24,7 @@ import ccxt
 
 # ==========================================
 
-TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "9153182244:AAH7E7vx2MlH6jJGTJsE4WubxOaDYxg1E9M")
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "9093690522:AAHXH2xVAP-Y8Civd85HWwieldmnhozQdfI")
 
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "8614440597")
 
