@@ -1,0 +1,49 @@
+name: JS God-Mode SMC + PA v3.0
+
+on:
+  schedule:
+    # Har 15 minute mein run hoga (5m/15m MTF bot ke liye best)
+    - cron: '*/15 * * * *'
+  workflow_dispatch: # Manual button se run karne ke liye
+
+permissions:
+  contents: write
+
+concurrency:
+  group: js-godmode-v3
+  cancel-in-progress: false
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy pandas requests ccxt
+
+      - name: Run JS God-Mode v3.0 Bot
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python js_godmode_v3.py
+
+      - name: Save SQLite DB (Cooldown Persistence)
+        run: |
+          if [ -f "js_godmode_v3.db" ]; then
+            git config --global user.name "github-actions[bot]"
+            git config --global user.email "github-actions[bot]@users.noreply.github.com"
+            git add js_godmode_v3.db
+            git diff --staged --quiet || (git commit -m "chore: update js_godmode_v3.db cooldown state" && git push)
+          fi
